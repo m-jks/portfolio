@@ -29,9 +29,9 @@ window.APPS = [
     nom: "TechRiderTool",
     domaine: "Musique · fiche technique",
     description: "La fiche technique du groupe pour le technicien son : entrées, retours, plan de scène, PDF et lien de partage.",
-    adresse: "",
+    adresse: "https://techrider.mjks.me",
     logo: "assets/logos/techridertool.svg",
-    statut: "en-preparation",
+    statut: "en-ligne",
   },
   {
     nom: "BandTools",

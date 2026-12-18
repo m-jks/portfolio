@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.1.1 — 19/12/2026
+
+- TechRiderTool passe dans « Mes apps » (en ligne sur techrider.mjks.me).
+
 ## 1.1.0 — 19/12/2026
 
 - Chaque carte d'app en ligne affiche sa version, lue sur `/api/health` de l'app. Si l'app ne l'autorise pas encore (en-tête CORS) ou ne répond pas en 5 secondes, la carte s'affiche sans version.
