@@ -249,6 +249,24 @@ main {
   font-size: 22px;
 }
 
+.card__title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 8px;
+}
+
+.card__version {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.card__version[hidden] {
+  display: none;
+}
+
 .card__name {
   margin: 0;
   font-size: 18px;

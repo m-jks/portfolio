@@ -15,6 +15,7 @@ Règles propres à ce dépôt. Les règles communes (charte, méthode) sont dans
 - Polices hébergées dans `assets/fonts/` ; aucune ressource chargée depuis un autre site (pas de Google Fonts, pas de CDN).
 - Le contenu d'abord : pas de bandeau de présentation ni de grand titre décoratif.
 - Rien sous 12 px, zones tactiles de 48 px, focus visible, animations seulement sans `prefers-reduced-motion`.
+- La version d'une app vient de son `GET /api/health`, jamais écrite à la main ; un échec (CORS, délai de 5 s, app en veille qui ne répond pas) n'affiche rien et ne casse jamais la carte.
 - Chaque app est présentée par son adresse officielle `<app>.mjks.me`, jamais par son adresse `fly.dev`.
 - À chaque modification visible : numéro de version dans le pied de page (`index.html`) et entrée dans `CHANGELOG.md`.
 - Vérifier le rendu sur téléphone (portrait et paysage) et PC, en sombre et en clair, avant de pousser.

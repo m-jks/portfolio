@@ -12,6 +12,10 @@ Tout se passe dans **`apps.js`** : copier un bloc, le remplir, enregistrer, pous
 - `statut: "en-preparation"` → carte non cliquable dans « En préparation ».
 - Logo : déposer le `icon.svg` de l'app dans `assets/logos/` (tuile ambre de la charte). Sans logo, une tuile provisoire avec l'initiale s'affiche.
 
+## Version affichée sur les cartes
+
+Pour chaque app en ligne, la page lit `GET <adresse>/api/health` (`{ ok, version, commit }`, socle commun) et affiche `vX.Y.Z` à côté du nom. L'app doit répondre sur cette route avec l'en-tête `Access-Control-Allow-Origin: https://mjks.me` ; sans lui, le navigateur bloque la lecture et la carte s'affiche simplement sans version.
+
 ## Fichiers
 
 | Fichier | Rôle |

@@ -40,6 +40,31 @@
     return ph;
   }
 
+  // Version lue sur GET <adresse>/api/health ({ ok, version, commit }, socle commun).
+  // L'app doit autoriser https://mjks.me (en-tête CORS) ; sinon, ou si elle ne répond pas
+  // dans les 5 secondes, la carte s'affiche simplement sans version.
+  function loadVersion(adresse, node) {
+    if (!window.fetch) return;
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 5000) : null;
+    fetch(adresse.replace(/\/$/, "") + "/api/health", {
+      method: "GET",
+      mode: "cors",
+      credentials: "omit",
+      cache: "no-store",
+      signal: controller ? controller.signal : undefined,
+    })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (!data || typeof data.version !== "string" || !data.version) return;
+        node.textContent = "v" + data.version.replace(/^v/, "");
+        node.title = data.commit ? "Version " + data.version + " · " + data.commit : "Version " + data.version;
+        node.hidden = false;
+      })
+      .catch(function () {})
+      .then(function () { if (timer) clearTimeout(timer); });
+  }
+
   function card(app) {
     var online = app.statut === "en-ligne" && app.adresse;
     var li = el("li");
@@ -56,7 +81,16 @@
     } else {
       name.textContent = app.nom;
     }
-    titles.appendChild(name);
+    var line = el("div", "card__title");
+    line.appendChild(name);
+    if (online) {
+      // Emplacement de la version, rempli par loadVersion() si l'app répond
+      var version = el("span", "card__version");
+      version.hidden = true;
+      line.appendChild(version);
+      loadVersion(app.adresse, version);
+    }
+    titles.appendChild(line);
     titles.appendChild(el("p", "card__domain", app.domaine));
     head.appendChild(titles);
     article.appendChild(head);
