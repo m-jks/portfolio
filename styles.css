@@ -1,0 +1,447 @@
+/* mjks.me — couleurs, polices et formes de la charte commune (m-jks/ecosystem, charte/CHARTE-COMMUNE.md) */
+@import url("assets/fonts.css");
+
+:root {
+  --bg: #14161a;
+  --surface: #1e2127;
+  --surface-subtle: #252932;
+  --surface-hover: #2c313c;
+  --border: #2e333d;
+  --text: #e8e8e6;
+  --text-secondary: #9aa0a8;
+  --accent: #f2a63b;
+  --accent-hover: #f5b659;
+  --accent-contrast: #14161a;
+  --danger: #e5534b;
+  --danger-bg: rgba(229, 83, 75, 0.14);
+  --success: #57b26a;
+  --success-bg: rgba(87, 178, 106, 0.14);
+
+  --font-text: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --shadow-float: 0 6px 20px rgba(0, 0, 0, 0.18);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface-subtle: #efefe9;
+  --surface-hover: #e7e7e0;
+  --border: #dfdfd8;
+  --text: #1a1a1a;
+  --text-secondary: #5a5f66;
+  --accent: #c77a0e;
+  --accent-hover: #ad680a;
+  --accent-contrast: #ffffff;
+  --danger: #c62828;
+  --danger-bg: rgba(198, 40, 40, 0.08);
+  --success: #2e7d32;
+  --success-bg: rgba(46, 125, 50, 0.08);
+  --shadow-float: 0 6px 20px rgba(0, 0, 0, 0.08);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Barre du haut ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar__inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  height: 56px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.brand img {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+
+.topbar__spacer {
+  flex: 1;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--surface-hover);
+}
+
+.btn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+/* ---------- Contenu ---------- */
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+.section + .section {
+  margin-top: 36px;
+}
+
+.section__head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.section__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.section__count {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+/* ---------- Carte d'app ---------- */
+
+.card {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.card--link:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.card--link:active {
+  transform: scale(0.99);
+}
+
+.card--link:focus-within {
+  border-color: var(--accent);
+}
+
+.card__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tile {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: block;
+}
+
+.tile--placeholder {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #f2a63b;
+  color: #14161a;
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.card__name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Le lien couvre toute la carte : un seul geste pour ouvrir l'app */
+.card__name a {
+  text-decoration: none;
+}
+
+.card__name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+.card__name a:focus-visible {
+  outline: none;
+}
+
+.card__domain {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.card__desc {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.status--online {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.status--soon {
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+}
+
+.card__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.card__open .host {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.card__open svg {
+  width: 18px;
+  height: 18px;
+}
+
+.card--link:hover .card__open svg {
+  transform: translateX(3px);
+}
+
+.card__later {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.card--soon .tile {
+  opacity: 0.8;
+}
+
+.empty {
+  margin: 0;
+  padding: 18px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  color: var(--text-secondary);
+}
+
+/* ---------- Pied de page ---------- */
+
+.footer {
+  border-top: 1px solid var(--border);
+}
+
+.footer__inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.footer .version {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+/* ---------- Écrans ---------- */
+
+@media (max-width: 599px) {
+  .btn__label {
+    display: none;
+  }
+
+  .btn {
+    padding: 0;
+  }
+
+  main {
+    padding-top: 20px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+}
+
+/* Téléphone en paysage : barre du haut sur une seule ligne, plus basse */
+@media (max-height: 499px) and (orientation: landscape) {
+  .topbar__inner {
+    height: 44px;
+  }
+
+  /* Bouton plus bas, zone tactile gardée à 48 px par un débord invisible */
+  .topbar .btn {
+    position: relative;
+    min-height: 38px;
+  }
+
+  .topbar .btn::after {
+    content: "";
+    position: absolute;
+    inset: -5px 0;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Animations seulement si l'appareil ne demande pas de les réduire */
+@media (prefers-reduced-motion: no-preference) {
+  .btn,
+  .card {
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .card__open svg {
+    transition: transform 0.15s ease;
+  }
+}
