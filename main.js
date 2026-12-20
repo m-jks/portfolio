@@ -81,19 +81,18 @@
     } else {
       name.textContent = app.nom;
     }
-    var line = el("div", "card__title");
-    line.appendChild(name);
-    if (online) {
-      // Emplacement de la version, rempli par loadVersion() si l'app répond
-      var version = el("span", "card__version");
-      version.hidden = true;
-      line.appendChild(version);
-      loadVersion(app.adresse, version);
-    }
-    titles.appendChild(line);
+    titles.appendChild(name);
     titles.appendChild(el("p", "card__domain", app.domaine));
     head.appendChild(titles);
     article.appendChild(head);
+
+    if (online) {
+      // Ligne de la version, entre le titre et la description, remplie par loadVersion() si l'app répond
+      var version = el("p", "card__version");
+      version.hidden = true;
+      article.appendChild(version);
+      loadVersion(app.adresse, version);
+    }
 
     article.appendChild(el("p", "card__desc", app.description));
 

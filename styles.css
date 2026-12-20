@@ -249,14 +249,9 @@ main {
   font-size: 22px;
 }
 
-.card__title {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  column-gap: 8px;
-}
-
+/* Version sur sa propre ligne, entre le titre et la description */
 .card__version {
+  margin: -4px 0 -6px;
   font-family: var(--font-mono);
   font-weight: 500;
   font-size: 13px;

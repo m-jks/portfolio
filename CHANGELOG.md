@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.1.2 — 20/12/2026
+
+- Version de chaque app sur sa propre ligne, entre le titre et la description de la carte.
+
 ## 1.1.1 — 19/12/2026
 
 - TechRiderTool passe dans « Mes apps » (en ligne sur techrider.mjks.me).
