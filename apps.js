@@ -34,6 +34,14 @@ window.APPS = [
     statut: "en-ligne",
   },
   {
+    nom: "JamTools",
+    domaine: "Musique · répétition",
+    description: "Les outils de répétition sur le téléphone, même sans réseau : métronome, enregistreur, chrono de set et tempos des morceaux.",
+    adresse: "https://jamtools.mjks.me",
+    logo: "assets/logos/jamtools.svg",
+    statut: "en-ligne",
+  },
+  {
     nom: "BandTools",
     domaine: "Musique · arrangement",
     description: "Fiches morceau, diagrammes d'accords, transposition et exports PDF, avec un espace par groupe.",
