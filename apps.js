@@ -42,6 +42,14 @@ window.APPS = [
     statut: "en-ligne",
   },
   {
+    nom: "SonoGuide",
+    domaine: "Musique · guide de sonorisation",
+    description: "Le guide de poche pour sonoriser un concert, même sans réseau : déroulé à cocher, dépannage et recherche.",
+    adresse: "https://sonoguide.mjks.me",
+    logo: "assets/logos/sonoguide.svg",
+    statut: "en-ligne",
+  },
+  {
     nom: "BandTools",
     domaine: "Musique · arrangement",
     description: "Fiches morceau, diagrammes d'accords, transposition et exports PDF, avec un espace par groupe.",

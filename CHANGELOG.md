@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.1.4 — 28/12/2026
+
+- SonoGuide arrive dans « Mes apps » (en ligne sur sonoguide.mjks.me).
+
 ## 1.1.3 — 26/12/2026
 
 - JamTools arrive dans « Mes apps » (en ligne sur jamtools.mjks.me).
