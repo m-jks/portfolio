@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.1.5 — 29/12/2026
+
+- StudioGuide arrive dans « Mes apps » (en ligne sur studioguide.mjks.me).
+
 ## 1.1.4 — 28/12/2026
 
 - SonoGuide arrive dans « Mes apps » (en ligne sur sonoguide.mjks.me).

@@ -50,6 +50,14 @@ window.APPS = [
     statut: "en-ligne",
   },
   {
+    nom: "StudioGuide",
+    domaine: "Musique · guide de studio",
+    description: "Le guide de poche pour enregistrer, mixer et masteriser à la maison, même sans réseau : 100 fiches, schémas et recherche.",
+    adresse: "https://studioguide.mjks.me",
+    logo: "assets/logos/studioguide.svg",
+    statut: "en-ligne",
+  },
+  {
     nom: "BandTools",
     domaine: "Musique · arrangement",
     description: "Fiches morceau, diagrammes d'accords, transposition et exports PDF, avec un espace par groupe.",
